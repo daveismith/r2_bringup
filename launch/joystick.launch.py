@@ -25,11 +25,21 @@ def generate_launch_description():
             remappings=[('/cmd_vel','/cmd_vel_joy')]
          )
 
+    # The Foxglove Teleop panel's plain Twist, stamped and scaled for twist_mux.
+    drive_twist_stamper = Node(
+            package='r2_bringup',
+            executable='drive_twist_stamper',
+            name='drive_twist_stamper',
+            parameters=[joy_params, {'use_sim_time': use_sim_time}],
+            output='screen'
+         )
+
     return LaunchDescription([
         DeclareLaunchArgument(
             'use_sim_time',
             default_value='false',
             description='Use sim time if true'),
         joy_node,
-        teleop_node
+        teleop_node,
+        drive_twist_stamper
     ])

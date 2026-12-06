@@ -199,6 +199,28 @@ Check the link from the laptop: with both routers running, `ros2 topic list` sho
   for query ... Timeout(600s)` on the peer link face, and it did not recover until it was restarted.
   Stop the container's router, or start it without `R2_ZENOH_CONNECT`, for the tests.
 
+## Drive teleop: joystick and Foxglove
+
+`joystick.launch.py` (included by `launch_robot.launch.py` and the sim) runs `joy_node`,
+`teleop_node` (`/cmd_vel_joy`, TwistStamped, only while the enable button is held) and
+`drive_twist_stamper`. `twist_mux` (`config/twist_mux.yaml`) picks one input for
+`/diff_cont/cmd_vel`.
+
+- **Foxglove**: the Teleop panel publishes a plain `geometry_msgs/Twist` on
+  `/cmd_vel_foxglove`. `drive_twist_stamper` keeps `linear.x` and `angular.z`, clamps each to
+  -1..1, multiplies them by `scale_linear_m_s` and `scale_angular_rad_s` (0.5 and 0.5, the
+  joystick's without turbo; `config/joystick.yaml`), stamps the result and publishes it on
+  `/cmd_vel_foxglove_stamped`, twist_mux's `foxglove` input. The panel cannot ask for more than
+  the scales, whatever its button values are.
+- **The joystick has precedence** (priority 100 against 50): while the enable button is held,
+  its command is the one sent, zeros included.
+- **Stopping**: the panel sends no zero on release. twist_mux drops the input 0.5 s after its
+  last message, and the drive controller brakes when no command arrives, so a released button,
+  a closed tab or a lost connection stops the droid within about a second.
+
+Foxglove Teleop panel setup: topic `/cmd_vel_foxglove`, message `geometry_msgs/Twist`, up and
+down as `linear.x` +1 and -1, left and right as `angular.z` +1 and -1, publish rate about 10 Hz.
+
 ## Dome teleop: joystick and Foxglove
 
 `dome_teleop.launch.py` (included by `launch_robot.launch.py` unless `dome_bench:=true`) runs

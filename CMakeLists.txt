@@ -25,6 +25,7 @@ if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
   ament_add_pytest_test(test_dome_arbiter test/test_dome_arbiter.py)
   ament_add_pytest_test(test_dome_twist_converter test/test_dome_twist_converter.py TIMEOUT 120)
+  ament_add_pytest_test(test_drive_twist_stamper test/test_drive_twist_stamper.py TIMEOUT 120)
   ament_add_pytest_test(test_launch_arguments test/test_launch_arguments.py)
 endif()
 
@@ -39,6 +40,11 @@ install(
   PROGRAMS r2_bringup/dome_twist_converter.py
   DESTINATION lib/${PROJECT_NAME}
   RENAME dome_twist_converter
+)
+install(
+  PROGRAMS r2_bringup/drive_twist_stamper.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME drive_twist_stamper
 )
 
 ament_package()

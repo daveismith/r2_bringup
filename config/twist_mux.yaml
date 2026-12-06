@@ -10,6 +10,12 @@ twist_mux:
         topic   : cmd_vel_tracker
         timeout : 0.5
         priority: 20
+      # The Foxglove Teleop panel, stamped and scaled by drive_twist_stamper (joystick.yaml).
+      # Below the joystick: a held enable button takes the drive from the panel.
+      foxglove:
+        topic   : cmd_vel_foxglove_stamped
+        timeout : 0.5
+        priority: 50
       joystick:
         topic   : cmd_vel_joy
         timeout : 0.5

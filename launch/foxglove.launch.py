@@ -22,7 +22,9 @@ def generate_launch_description():
         name=LaunchConfiguration('name'),
         output='screen',
         parameters=[{
-            'address': '0.0.0.0',
+            # '::' is dual-stack: IPv4 and IPv6. With IPv6 on the compose network the Mac's
+            # `localhost` reaches the container over IPv6, which '0.0.0.0' refuses.
+            'address': '::',
             'port': ParameterValue(LaunchConfiguration('port'), value_type=int),
             'use_sim_time': ParameterValue(LaunchConfiguration('use_sim_time'), value_type=bool),
             # Services the bridge may call from its Service Call panels, as regexes. The
